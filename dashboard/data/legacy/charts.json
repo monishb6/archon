@@ -1,0 +1,11 @@
+{
+  "gpa": {
+    "labels": ["23-24 Fall", "23-24 Spring", "24-25 Fall", "24-25 Spring", "25-26 Fall"],
+    "tga":    [3.825, 3.319, 2.358, 2.554, 2.375],
+    "cga":    [3.825, 3.536, 3.183, 3.028, 2.877]
+  },
+  "financeChart": {
+    "labels": ["Food & Dining", "Transport", "Entertainment", "Books / Study", "Misc"],
+    "data":   [2100, 380, 620, 290, 180]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "sleepWindow": "7h",
+  "skincareStreak": "—",
+  "supplements": [
+    { "name": "Vitamin D3 + K2",       "dose": "2000 IU D3 + 100mcg K2", "timing": "With breakfast"            },
+    { "name": "Magnesium glycinate",   "dose": "200–300mg",               "timing": "Before bed"                 },
+    { "name": "Omega-3 (algae-based)", "dose": "1–2g EPA+DHA",            "timing": "With largest meal"          },
+    { "name": "Zinc",                  "dose": "15mg",                    "timing": "With food"                  },
+    { "name": "Biotin",                "dose": "5000mcg",                 "timing": "Morning"                    },
+    { "name": "Creatine monohydrate",  "dose": "5g",                      "timing": "Post-workout / post-boxing" },
+    { "name": "Collagen peptides",     "dose": "10g",                     "timing": "Add to protein shake"       }
+  ]
+}

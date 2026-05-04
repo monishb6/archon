@@ -1,0 +1,10 @@
+.env.agent-os
+.env.archon
+.env
+librarian/logs/
+twitter/drafts/
+.DS_Store
+node_modules/
+.next/
+.vercel/
+.playwright-mcp/

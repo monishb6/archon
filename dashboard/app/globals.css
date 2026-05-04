@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  /* #000814 — near-black navy base */
+  --color-bg: #000814;
+  --color-bg-1: #001D3D;
+  --color-bg-2: #003566;
+  --color-surface: rgba(0, 29, 61, 0.85);
+  --color-surface-2: rgba(0, 53, 102, 0.5);
+
+  /* Primary — amber/gold (#FFC300) */
+  --color-accent: #FFC300;
+  --color-accent-bright: #FFD60A;
+  --color-accent-dim: #7a5c00;
+  --color-accent-glow: rgba(255, 195, 0, 0.25);
+  --color-accent-glow-soft: rgba(255, 214, 10, 0.15);
+
+  /* Secondary — deep navy (used for surfaces/borders, not text) */
+  --color-secondary: #FFD60A;
+  --color-secondary-dim: #FFC300;
+  --color-secondary-glow: rgba(255, 214, 10, 0.2);
+
+  /* Status */
+  --color-ok: #00d97e;
+  --color-ok-glow: rgba(0, 217, 126, 0.25);
+  --color-warn: #FFC300;
+  --color-alert: #ff4d4d;
+  --color-info: #FFC300;
+
+  /* Text — light on dark navy */
+  --color-fg: #e8f0f8;
+  --color-fg-dim: #6888a8;
+  --color-fg-mute: #344f6a;
+
+  /* Borders — navy based */
+  --color-line: rgba(0, 53, 102, 0.9);
+  --color-line-strong: rgba(255, 195, 0, 0.5);
+
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html, body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    font-feature-settings: "ss01", "ss02", "calt", "zero";
+    letter-spacing: 0.005em;
+  }
+
+  body {
+    background-color: #000814;
+    background-image:
+      radial-gradient(ellipse 100% 45% at 50% 0%, rgba(0, 53, 102, 0.35), transparent 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 195, 0, 0.3);
+    color: #000814;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 53, 102, 0.8);
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 195, 0, 0.4); }
+}
+
+/* Scanline overlay */
+.crt-scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  z-index: 100;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+
+/* Vignette */
+.crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 55%, rgba(0, 8, 20, 0.5) 100%);
+  z-index: 99;
+}
+
+/* Glow utilities — all text-shadows removed per design, kept as no-ops for class compatibility */
+.glow       { text-shadow: none; }
+.glow-soft  { text-shadow: none; }
+.glow-orange { text-shadow: none; }
+.glow-green { text-shadow: none; }
+
+/* Corner-bracket panel border */
+.brackets { position: relative; }
+.brackets::before,
+.brackets::after,
+.brackets > .br-tr,
+.brackets > .br-br {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(255, 195, 0, 0.55);
+  border-style: solid;
+}
+.brackets::before { top: -1px; left: -1px;   border-width: 1px 0 0 1px; }
+.brackets::after  { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+.brackets > .br-tr { top: -1px; right: -1px;  border-width: 1px 1px 0 0; }
+.brackets > .br-br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+/* Cursor blink — thick block, amber, no glow */
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.cursor {
+  display: inline-block;
+  width: 0.65em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--color-accent);
+  margin-left: 1px;
+  animation: cursor-blink 1.05s steps(1) infinite;
+}
+
+/* Subtle CRT flicker */
+@keyframes flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.97; }
+  98% { opacity: 1; }
+  99% { opacity: 0.99; }
+}
+.flicker { animation: flicker 6s infinite; }
+
+/* Boot fade-in */
+@keyframes boot-line-in {
+  0%   { opacity: 0; transform: translateY(2px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.boot-line {
+  animation: boot-line-in 0.18s ease-out forwards;
+  opacity: 0;
+}
+
+/* Panel */
+.panel {
+  background: linear-gradient(
+    160deg,
+    rgba(0, 29, 61, 0.85) 0%,
+    rgba(0, 16, 38, 0.9) 100%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(0, 53, 102, 0.9);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.panel:hover {
+  border-color: rgba(255, 195, 0, 0.45);
+  background: linear-gradient(
+    160deg,
+    rgba(0, 40, 80, 0.85) 0%,
+    rgba(0, 22, 50, 0.9) 100%
+  );
+}
+
+/* Ambient sweep */
+@keyframes sweep {
+  0%   { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+.sweep-line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 195, 0, 0.18), transparent);
+  pointer-events: none;
+  z-index: 50;
+  animation: sweep 10s linear infinite;
+}
+
+/* Streaming text cursor for chat */
+.stream-cursor::after {
+  content: "▋";
+  display: inline-block;
+  margin-left: 1px;
+  color: var(--color-accent);
+  animation: cursor-blink 1.05s steps(1) infinite;
+}
+
+/* Panel reveal */
+@keyframes panel-in {
+  0%   { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.panel-in {
+  animation: panel-in 0.5s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+/* Tabular numbers */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Terminal caret */
+input[type="text"],
+input:not([type]) {
+  caret-color: var(--color-accent);
+}

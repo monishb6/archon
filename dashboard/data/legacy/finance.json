@@ -1,0 +1,29 @@
+{
+  "totalAssets": "$32,000",
+  "liabilities": "$0",
+  "netWorth": "$32,000",
+  "monthlyBudget": "$4,500",
+  "budgetCategories": [
+    { "label": "Food & Dining",  "spent": 2100, "limit": 2500, "pct": 84,  "val": "$2,100 / 2,500", "overBudget": false },
+    { "label": "Transport",      "spent": 380,  "limit": 500,  "pct": 76,  "val": "$380 / 500",     "overBudget": false },
+    { "label": "Entertainment",  "spent": 620,  "limit": 500,  "pct": 100, "val": "$620 / 500 !",   "overBudget": true  },
+    { "label": "Books / Study",  "spent": 290,  "limit": 400,  "pct": 73,  "val": "$290 / 400",     "overBudget": false },
+    { "label": "Misc",           "spent": 180,  "limit": 300,  "pct": 60,  "val": "$180 / 300",     "overBudget": false }
+  ],
+  "savingsGoals": [
+    { "label": "Emergency Fund",       "pct": 50, "val": "$15k / 30k" },
+    { "label": "Travel — Summer 2026", "pct": 50, "val": "$5k / 10k"  },
+    { "label": "Laptop Upgrade",       "pct": 38, "val": "$3k / 8k"   }
+  ],
+  "investments": [
+    { "label": "IBKR Portfolio", "value": "$12,000" },
+    { "label": "Cash Reserve",   "value": "$8,000"  }
+  ],
+  "cardOptimizerDefaults": {
+    "food": 2100,
+    "transport": 380,
+    "entertainment": 620,
+    "books": 290,
+    "misc": 180
+  }
+}

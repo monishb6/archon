@@ -1,0 +1,12 @@
+{
+  "weight": "61kg",
+  "height": "183cm",
+  "targetWeight": "70–72kg",
+  "trainingPhase": "Phase 1",
+  "calories": {
+    "rest": "3100",
+    "boxing": "3600+",
+    "protein": "155g",
+    "dietType": "Lacto-ovo"
+  }
+}
